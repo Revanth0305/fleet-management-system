@@ -6,7 +6,7 @@ Build a complete desktop-first, responsive web demo that covers the requirements
 
 ## Proposed frontend stack
 
-React + TypeScript was recommended in the source chat and matches the intended product direction. Vite, Tailwind, shadcn/ui, TanStack Query, Zustand (only for genuinely shared client state), and Zod were also suggested but have not all been explicitly confirmed. Confirm the exact stack and versions before generating application code. Keep financial calculations out of UI components and do not treat browser calculations as authoritative production accounting.
+The current local demo uses React + TypeScript + Vite with plain CSS and browser-local mock data. This is an implementation choice for the client demo; the optional suggestions Tailwind, shadcn/ui, TanStack Query, Zustand, and Zod are not adopted. The backend stack remains provisional. Keep financial calculations out of UI components and do not treat browser calculations as authoritative production accounting.
 
 ## Planned folder tree
 

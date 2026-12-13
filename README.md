@@ -1,18 +1,27 @@
 # Fleet Management System
 
-A local-first project for digitizing transport operations and financial tracking. The initial goal is a complete, interactive client demo that represents the requirements in `documentation/REQUIREMENTS.md`. The demo will use mock data; real backend behavior and hosting follow client review and approval.
+A local-first transport operations demo for vehicles, drivers, purchase orders, trips, trip expenses, POD and collections, load transfers, owner transactions, and monthly reports.
 
 ## Current phase
 
-Requirements and project structure. No application features have been implemented yet.
+The React + TypeScript frontend demo is under implementation with fictional mock data. Run it locally from `frontend/`. There is no backend or production accounting behavior yet. All sample amounts, derived profit, salary balances, and cash-related figures are illustrative and subject to client confirmation.
+
+## Run the frontend
+
+```powershell
+cd frontend
+npm install
+npm run dev
+```
+
+The Vite development server binds to `127.0.0.1:5173`. Use `Ctrl+C` in its terminal to stop it.
 
 ## Planned phases
 
-1. Confirm requirements and financial rules with the client.
-2. Build the full frontend demo with realistic sample data and a replaceable mock service layer.
-3. Run locally, walk through complete business scenarios, gather feedback, and refine the UI/workflows.
-4. Finalize domain model, database and API contracts; build the backend and financial rules.
-5. Integrate, validate, test, and prepare production deployment.
-6. Host online after client review and deployment choices are agreed.
+1. Complete and review the interactive frontend demo with the client.
+2. Refine UI terminology and workflows from feedback; confirm finance rules.
+3. Finalize the domain model, database and API contracts, user access, and audit behavior.
+4. Implement and integrate the backend and authoritative financial calculations.
+5. Validate business scenarios, then plan secure hosting and production operations.
 
-See `documentation/PROJECT_PLAN.md` and `documentation/REQUIREMENTS.md`.
+See `documentation/REQUIREMENTS.md`, `documentation/LISTING_REQUIREMENTS.md`, `documentation/FRONTEND_STRUCTURE.md`, and `documentation/PROJECT_PLAN.md`.

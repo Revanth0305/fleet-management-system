@@ -1,7 +1,14 @@
-# Frontend workspace plan
+# Frontend workspace
 
-This directory contains the planned React + TypeScript frontend. The folder map and listing requirements are in ../documentation/FRONTEND_STRUCTURE.md and ../documentation/LISTING_REQUIREMENTS.md. No package or application implementation has been generated yet.
+React + TypeScript + Vite client demo. It currently includes the dashboard, shared navigation, nine feature listings, mock data, search/status filters/sorting, record details, and create-entry dialogs. Data is stored in the current browser's local storage for the demo.
 
-Planned source areas: app routing/providers; shared layout and UI; feature folders for dashboard, vehicles, drivers, purchase orders, trips, expenses, payments/POD, load transfers, owner finances, and reports; mock services separated from feature components; shared formatting/types/helpers.
+## Run locally
 
-Start implementation only after reviewing the listing requirements and confirming any unresolved UI or financial behavior that affects what the demo claims.
+```powershell
+npm install
+npm run dev
+```
+
+Vite binds to `http://127.0.0.1:5173`. Run `npm run build` to type-check and create a production bundle. The project has no backend connection; do not enter real customer or financial data.
+
+The directory map and list requirements are in `../documentation/FRONTEND_STRUCTURE.md` and `../documentation/LISTING_REQUIREMENTS.md`. Finance rules and currency remain illustrative pending client review.
