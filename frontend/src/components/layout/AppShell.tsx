@@ -1,17 +1,26 @@
-import type { ReactNode } from 'react'
+import { useState, type ReactNode } from 'react'
 import { navItems, sectionLabels, type PageId } from '../../types'
 
 type Props = { active: PageId; onSelect: (page: PageId) => void; children: ReactNode }
 
 export function AppShell({ active, onSelect, children }: Props) {
   const groups = ['Overview', 'Operations', 'Finance'] as const
+  const [mobileExpanded, setMobileExpanded] = useState(false)
+
   return <div className="app-frame">
-    <aside className="sidebar">
-      <div className="brand-lockup"><div className="brand-mark"><span>F</span></div><div><strong>Fleetwise</strong><small>TRANSPORT OPERATIONS</small></div></div>
+    {mobileExpanded && <button className="sidebar-backdrop" aria-label="Close navigation menu" onClick={() => setMobileExpanded(false)} />}
+    <aside className={`sidebar ${mobileExpanded ? 'mobile-expanded' : ''}`}>
+      <div className="brand-lockup">
+        <div className="brand-mark desktop-brand-mark"><span>F</span></div>
+        <button className="brand-mark mobile-menu-toggle" aria-label={mobileExpanded ? 'Close navigation menu' : 'Open navigation menu'} aria-expanded={mobileExpanded} onClick={() => setMobileExpanded((open) => !open)}>
+          <svg aria-hidden="true" viewBox="0 0 24 24" width="21" height="21" fill="none" stroke="currentColor" strokeWidth="2" strokeLinecap="round"><path d="M4 6h16M4 12h16M4 18h16" /></svg>
+        </button>
+        <div><strong>Fleetwise</strong><small>TRANSPORT OPERATIONS</small></div>
+      </div>
       <div className="workspace-chip"><span className="workspace-dot" /> Demo workspace <span className="chevron">⌄</span></div>
       <nav aria-label="Main navigation">{groups.map((group) => <div className="nav-group" key={group}>
         <div className="nav-label">{group}</div>
-        {navItems.filter((item) => item.group === group).map((item) => <button className={`nav-item ${active === item.id ? 'active' : ''}`} key={item.id} title={sectionLabels[item.id]} aria-label={sectionLabels[item.id]} onClick={() => onSelect(item.id)}>
+        {navItems.filter((item) => item.group === group).map((item) => <button className={`nav-item ${active === item.id ? 'active' : ''}`} key={item.id} title={sectionLabels[item.id]} aria-label={sectionLabels[item.id]} onClick={() => { onSelect(item.id); setMobileExpanded(false) }}>
           <span className="nav-icon" aria-hidden="true">{item.icon}</span><span>{sectionLabels[item.id]}</span>{item.id === 'payments' && <span className="nav-count">4</span>}
         </button>)}
       </div>)}</nav>
