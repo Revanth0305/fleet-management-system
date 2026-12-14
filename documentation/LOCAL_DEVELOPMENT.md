@@ -45,3 +45,7 @@ The restore script refuses to overwrite an existing local database. Browser demo
 ## Move to hosted storage later
 
 The current H2 file is local development data. It is not a production database or a supported multi-user store. Before client use, choose the hosted provider, apply a reviewed database migration to the selected server database, transfer only data that should be retained, and add authentication, tenant isolation, access controls, backups, and HTTPS. The server provider choice and any recurring costs remain deferred until that stage.
+
+## Example entries across the demo
+
+The frontend seeds examples for Dashboard, Vehicles, Drivers, Purchase Orders, Trips, Expenses, POD/Payments (including individual receipt history), Load Transfers, Owner Finances, and Reports. The examples are fictional; amounts and derived balances/profit are illustrative. New fixture IDs are merged into browser storage without deleting records already saved there. Only vehicle master records use the H2 API today; the other sections remain browser demo data.

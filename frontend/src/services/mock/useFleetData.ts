@@ -3,14 +3,27 @@ import { formFields, initialDataset, type FleetDataset, type ListId, type TableR
 
 const storageKey = 'fleet-demo-data-v1'
 
+const demoSections: ListId[] = ['vehicles', 'drivers', 'purchaseOrders', 'trips', 'expenses', 'payments', 'loadTransfers', 'financial', 'reports']
+
 function readSavedData(): FleetDataset {
   try {
-    const saved = localStorage.getItem(storageKey)
-    if (saved) return { ...initialDataset, ...JSON.parse(saved), collectionHistory: (JSON.parse(saved).collectionHistory || []) } as FleetDataset
+    const serialized = localStorage.getItem(storageKey)
+    if (!serialized) return initialDataset
+    const saved = JSON.parse(serialized) as Partial<FleetDataset>
+    const merged = { ...initialDataset, ...saved } as FleetDataset
+    for (const section of demoSections) {
+      const savedRows = Array.isArray(saved[section]) ? saved[section] as TableRow[] : []
+      const savedIds = new Set(savedRows.map((row) => String(row.id)))
+      merged[section] = [...savedRows, ...initialDataset[section].filter((row) => !savedIds.has(String(row.id)))]
+    }
+    const savedHistory = Array.isArray(saved.collectionHistory) ? saved.collectionHistory : []
+    const historyIds = new Set(savedHistory.map((row) => String(row.id)))
+    merged.collectionHistory = [...savedHistory, ...initialDataset.collectionHistory.filter((row) => !historyIds.has(String(row.id)))]
+    return merged
   } catch {
     localStorage.removeItem(storageKey)
+    return initialDataset
   }
-  return initialDataset
 }
 
 function parseRow(section: ListId, values: Record<string, string>, persistedId?: string): TableRow {

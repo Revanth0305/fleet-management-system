@@ -44,15 +44,18 @@ export const initialDataset: FleetDataset = {
   vehicles: [
     { id: 'V-1024', registration: 'KA-01-TR-1024', type: '32 ft container', driver: 'Arjun Kumar', currentTrip: 'TR-26031 · Bengaluru → Chennai', status: 'On trip', serviceDate: '05 Dec 2026', monthExpense: 87200 },
     { id: 'V-2048', registration: 'KA-02-TR-2048', type: '24 ft open truck', driver: 'Ravi Shetty', currentTrip: 'Available', status: 'Available', serviceDate: '28 Nov 2026', monthExpense: 64300 },
+    { id: 'V-3072', registration: 'KA-03-TR-3072', type: '20 ft multi-axle', driver: 'Suresh Nair', currentTrip: 'Workshop · service review', status: 'Maintenance', serviceDate: '10 Dec 2026', monthExpense: 18400 },
   ],
   drivers: [
     { id: 'D-01', name: 'Arjun Kumar', vehicle: 'KA-01-TR-1024', payModel: 'To confirm', advances: 12000, balance: 23000, trips: 4, status: 'Active' },
     { id: 'D-02', name: 'Ravi Shetty', vehicle: 'KA-02-TR-2048', payModel: 'To confirm', advances: 8000, balance: 27000, trips: 3, status: 'Active' },
+    { id: 'D-03', name: 'Suresh Nair', vehicle: 'KA-03-TR-3072', payModel: 'To confirm', advances: 3000, balance: 16000, trips: 2, status: 'Active' },
   ],
   purchaseOrders: [
     { id: 'PO-620', company: 'Northstar Components', transport: 'Metro Freight', receivedDate: today, route: 'Bengaluru → Chennai', rent: 82000, trip: 'TR-26031', status: 'In transit' },
     { id: 'PO-618', company: 'Aster Industrial Supply', transport: 'Aster Logistics', receivedDate: '2026-12-11', route: 'Mysuru → Hyderabad', rent: 76000, trip: 'TR-26029', status: 'Delivered' },
     { id: 'PO-616', company: 'BluePeak Retail', transport: 'BluePeak Transport', receivedDate: '2026-12-09', route: 'Chennai → Bengaluru', rent: 69000, trip: 'TR-26026', status: 'Closed' },
+    { id: 'PO-612', company: 'Aster Industrial Supply', transport: 'Aster Logistics', receivedDate: '2026-12-07', route: 'Bengaluru → Pune', rent: 91000, trip: 'TR-26022', status: 'Delivered' },
   ],
   trips: [
     { id: 'TR-26031', po: 'PO-620', company: 'Northstar Components', route: 'Bengaluru → Chennai', vehicle: 'KA-01-TR-1024', driver: 'Arjun Kumar', status: 'In transit', pod: 'Pending', revenue: 82000, expenses: 31800, collected: 48000, receivable: 34000, estimatedProfit: 50200 },
@@ -66,6 +69,7 @@ export const initialDataset: FleetDataset = {
     { id: 'EX-8798', date: '2026-12-12', category: 'Driver advance', trip: 'TR-26031', vehicle: 'KA-01-TR-1024', quantity: '', amount: 3000, note: 'Trip advance · accounting treatment to confirm' },
     { id: 'EX-8792', date: '2026-12-11', category: 'DEF / AdBlue', trip: 'TR-26029', vehicle: 'KA-02-TR-2048', quantity: '18 L', amount: 1150, note: 'AdBlue refill' },
     { id: 'EX-8784', date: '2026-12-10', category: 'Maintenance', trip: 'Vehicle-level', vehicle: 'KA-02-TR-2048', quantity: '', amount: 6800, note: 'Preventive service' },
+    { id: 'EX-8770', date: '2026-12-08', category: 'Tyre / puncture', trip: 'TR-26022', vehicle: 'KA-02-TR-2048', quantity: '', amount: 1850, note: 'Roadside puncture repair · sample entry' },
   ],
   payments: [
     { id: 'PM-301', date: today, company: 'Northstar Components', trip: 'TR-26031', rent: 82000, collected: 48000, outstanding: 34000, pod: 'Pending' },
@@ -75,6 +79,7 @@ export const initialDataset: FleetDataset = {
   ],
   loadTransfers: [
     { id: 'LT-011', date: '2026-12-11', from: 'KA-02-TR-2048', to: 'KA-01-TR-1024', linkedTrips: 'TR-26029 → TR-26031', goods: 'Packaged components', quantity: '12 pallets', cost: 1800, status: 'Completed' },
+    { id: 'LT-010', date: '2026-12-10', from: 'KA-01-TR-1024', to: 'KA-02-TR-2048', linkedTrips: 'TR-26026 → TR-26022', goods: 'Auto parts', quantity: '6 pallets', cost: 1200, status: 'In progress' },
   ],
   financial: [
     { id: 'OF-042', date: today, type: 'Chit contribution', amount: 15000, direction: 'Business outflow', remark: 'Illustrative monthly vehicle chit', status: 'Recorded' },
@@ -86,7 +91,13 @@ export const initialDataset: FleetDataset = {
     { id: '2026-11', month: 'November 2026', trips: 9, revenue: 592000, expenses: 244000, estimatedProfit: 348000, receivable: 71000, status: 'Demo estimate' },
     { id: '2026-10', month: 'October 2026', trips: 10, revenue: 618000, expenses: 259000, estimatedProfit: 359000, receivable: 64000, status: 'Demo estimate' },
   ],
-  collectionHistory: [],
+  collectionHistory: [
+    { id: 'RC-301-A', date: '2026-12-11', company: 'Northstar Components', trip: 'TR-26031', collected: 30000, channel: 'Bank transfer', reference: 'DEMO-REF-301-A' },
+    { id: 'RC-301-B', date: today, company: 'Northstar Components', trip: 'TR-26031', collected: 18000, channel: 'UPI', reference: 'DEMO-REF-301-B' },
+    { id: 'RC-298-A', date: '2026-12-12', company: 'Aster Industrial Supply', trip: 'TR-26029', collected: 50000, channel: 'Bank transfer', reference: 'DEMO-REF-298-A' },
+    { id: 'RC-294-A', date: '2026-12-10', company: 'BluePeak Retail', trip: 'TR-26026', collected: 69000, channel: 'Bank transfer', reference: 'DEMO-REF-294-A' },
+    { id: 'RC-290-A', date: '2026-12-09', company: 'Aster Industrial Supply', trip: 'TR-26022', collected: 62000, channel: 'Cheque', reference: 'DEMO-REF-290-A' },
+  ],
 }
 
 export const columnConfig: Record<ListId, { label: string; key: string }[]> = {
