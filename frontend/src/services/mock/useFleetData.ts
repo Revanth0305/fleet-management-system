@@ -13,11 +13,11 @@ function readSavedData(): FleetDataset {
   return initialDataset
 }
 
-function parseRow(section: ListId, values: Record<string, string>): TableRow {
+function parseRow(section: ListId, values: Record<string, string>, persistedId?: string): TableRow {
   const numeric = new Set(formFields[section].filter((field) => field.type === 'number').map((field) => field.name))
   const parsed: Record<string, string | number> = {}
   Object.entries(values).forEach(([key, value]) => { parsed[key] = numeric.has(key) ? Number(value || 0) : value.trim() })
-  return { id: String(parsed.id || `${section.toUpperCase()}-${Date.now().toString().slice(-5)}`), ...parsed }
+  return { id: persistedId || String(parsed.id || `${section.toUpperCase()}-${Date.now().toString().slice(-5)}`), ...parsed }
 }
 
 export function useFleetData() {
@@ -25,8 +25,16 @@ export function useFleetData() {
 
   React.useEffect(() => { localStorage.setItem(storageKey, JSON.stringify(data)) }, [data])
 
-  const addRecord = React.useCallback((section: ListId, values: Record<string, string>) => {
-    const row = parseRow(section, values)
+  const mergeServerVehicles = React.useCallback((vehicles: TableRow[]) => {
+    setData((current) => {
+      const byId = new Map(current.vehicles.map((vehicle) => [vehicle.id, vehicle]))
+      vehicles.forEach((vehicle) => byId.set(vehicle.id, { ...byId.get(vehicle.id), ...vehicle }))
+      return { ...current, vehicles: [...byId.values()] }
+    })
+  }, [])
+
+  const addRecord = React.useCallback((section: ListId, values: Record<string, string>, persistedId?: string) => {
+    const row = parseRow(section, values, persistedId)
     setData((current) => {
       const next: FleetDataset = { ...current, [section]: [row, ...current[section]] }
       if (section === 'payments') {
@@ -85,5 +93,5 @@ export function useFleetData() {
     return row
   }, [])
 
-  return { data, addRecord }
+  return { data, addRecord, mergeServerVehicles }
 }

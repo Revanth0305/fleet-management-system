@@ -3,11 +3,13 @@ import { AppShell } from './components/layout/AppShell'
 import { CreateRecordDialog } from './components/shared/CreateRecordDialog'
 import { DashboardPage } from './features/dashboard/DashboardPage'
 import { EntityListPage } from './features/shared/EntityListPage'
+import { createVehicle, listVehicles } from './services/api/vehicles'
 import { useFleetData } from './services/mock/useFleetData'
 import { sectionLabels, type ListId, type PageId, type TableRow } from './types'
 
 export default function App() {
-  const { data, addRecord } = useFleetData()
+  const { data, addRecord, mergeServerVehicles } = useFleetData()
+  const [localDbStatus, setLocalDbStatus] = useState('Connecting to local database…')
   const [active, setActive] = useState<PageId>('dashboard')
   const [createTarget, setCreateTarget] = useState<ListId | null>(null)
   const [selected, setSelected] = useState<TableRow | null>(null)
@@ -15,16 +17,37 @@ export default function App() {
   const [toast, setToast] = useState('')
 
   useEffect(() => {
+    let activeRequest = true
+    listVehicles().then((vehicles) => {
+      if (!activeRequest) return
+      mergeServerVehicles(vehicles)
+      setLocalDbStatus('Local database connected · vehicle records save on this computer')
+    }).catch(() => {
+      if (activeRequest) setLocalDbStatus('Local database offline · other demo records stay in this browser')
+    })
+    return () => { activeRequest = false }
+  }, [mergeServerVehicles])
+
+  useEffect(() => {
     if (!toast) return
     const timer = window.setTimeout(() => setToast(''), 3200)
     return () => window.clearTimeout(timer)
   }, [toast])
 
-  function saveRecord(values: Record<string, string>) {
+  async function saveRecord(values: Record<string, string>) {
     if (!createTarget) return
-    const row = addRecord(createTarget, values)
+    let row: TableRow
+    if (createTarget === 'vehicles') {
+      const persisted = await createVehicle(values)
+      row = addRecord(createTarget, values, String(persisted.id))
+      mergeServerVehicles([persisted])
+      setLocalDbStatus('Local database connected · vehicle records save on this computer')
+      setToast('Vehicle saved to the local database')
+    } else {
+      row = addRecord(createTarget, values)
+      setToast(`${String(row.id)} saved to this browser's demo data`)
+    }
     setCreateTarget(null)
-    setToast(`${String(row.id)} saved to this browser's demo data`)
     setActive(createTarget)
   }
 
@@ -43,9 +66,10 @@ export default function App() {
   }
 
   return <AppShell active={active} onSelect={(page) => { setActive(page); setSelected(null) }}>
+    <div role="status" style={{ marginBottom: 16, padding: '9px 12px', borderRadius: 10, background: '#eef5f1', color: '#47665a', fontSize: 12 }}>{localDbStatus}</div>
     {active === 'dashboard'
       ? <DashboardPage trips={data.trips} payments={data.payments} expenses={data.expenses} onCreate={setCreateTarget} onOpenTrip={openTrip} />
-      : <EntityListPage section={active} rows={data[active]} onCreate={() => active !== 'reports' && setCreateTarget(active)} onOpen={(row) => openRecord(row, active)} />}
+      : <EntityListPage section={active} rows={data[active]} localDatabaseConnected={localDbStatus.startsWith('Local database connected')} onCreate={() => active !== 'reports' && setCreateTarget(active)} onOpen={(row) => openRecord(row, active)} />}
     {createTarget && <CreateRecordDialog section={createTarget} onClose={() => setCreateTarget(null)} onSubmit={saveRecord} />}
     {selected && <RecordDetail section={selectedSection} row={selected} onClose={() => setSelected(null)} onCreate={setCreateTarget} />}
     {toast && <div className="toast" role="status"><span>✓</span>{toast}</div>}

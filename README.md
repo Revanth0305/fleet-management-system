@@ -1,27 +1,23 @@
 # Fleet Management System
 
-A local-first transport operations demo for vehicles, drivers, purchase orders, trips, trip expenses, POD and collections, load transfers, owner transactions, and monthly reports.
+A local-first transport operations project for vehicles, drivers, purchase orders, trips, expenses, POD and collections, load transfers, owner transactions, and monthly reports.
 
-## Current phase
+## Current development status
 
-The React + TypeScript frontend demo is under implementation with fictional mock data. Run it locally from `frontend/`. There is no backend or production accounting behavior yet. All sample amounts, derived profit, salary balances, and cash-related figures are illustrative and subject to client confirmation.
+The client-reviewed React + TypeScript demo still uses fictional data for most screens. A local Java 21/Spring Boot API and file-backed H2 database now persist vehicle master records only. Financial behavior remains illustrative until the owner and CA confirm the relevant rules. See [local development](documentation/LOCAL_DEVELOPMENT.md), [requirements](documentation/REQUIREMENTS.md), and the [backend design](documentation/BACKEND_DOMAIN_DESIGN.md).
 
-## Run the frontend
+## Run locally
 
 ```powershell
-cd frontend
-npm install
-npm run dev
+.\scripts\Start-Local.ps1
 ```
 
-The Vite development server binds to `127.0.0.1:5173`. Use `Ctrl+C` in its terminal to stop it.
+Open `http://127.0.0.1:5173`. Stop services with `.\scripts\Stop-Local.ps1`. Local data is kept in `data/` and is excluded from Git; see the local development guide for backup and restore steps before moving computers.
 
-## Planned phases
+## Project documents
 
-1. Complete and review the interactive frontend demo with the client.
-2. Refine UI terminology and workflows from feedback; confirm finance rules.
-3. Finalize the domain model, database and API contracts, user access, and audit behavior.
-4. Implement and integrate the backend and authoritative financial calculations.
-5. Validate business scenarios, then plan secure hosting and production operations.
-
-See `documentation/REQUIREMENTS.md`, `documentation/LISTING_REQUIREMENTS.md`, `documentation/FRONTEND_STRUCTURE.md`, and `documentation/PROJECT_PLAN.md`.
+- `documentation/REQUIREMENTS.md` — confirmed scope, proposed business rules, and open owner/CA decisions.
+- `documentation/PROJECT_PLAN.md` — phase status and review gates.
+- `documentation/BACKEND_DOMAIN_DESIGN.md` — backend boundaries and pending decisions.
+- `documentation/ERD_API_PLAN.md` — conceptual ERD and API plan.
+- `documentation/LOCAL_DEVELOPMENT.md` — local run, database, and computer-transfer steps.
